@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T00:00:00Z",
+  "title": "Design System: Guilherme Rebelo",
+  "extensions": {
+    "colorMeta": {
+      "lisbon-sky": { "role": "primary", "displayName": "Lisbon Sky", "canonical": "#8fbfe3", "tonalRamp": ["#13293a", "#1f4260", "#2f5f86", "#4880ab", "#6aa2cc", "#8fbfe3", "#bcd9ef", "#e6f1f9"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#f4f3ef", "tonalRamp": ["#262522", "#403f3b", "#5c5a55", "#7a7872", "#9c9a94", "#c0beb8", "#e2e0da", "#f4f3ef"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#161615", "tonalRamp": ["#161615", "#2c2c2a", "#454542", "#62615d", "#83827d", "#a8a7a2", "#cfcec9", "#efeeea"] },
+      "mute": { "role": "neutral", "displayName": "Mute", "canonical": "#77756f", "tonalRamp": ["#22211f", "#383733", "#504f4a", "#69675f", "#77756f", "#9a9892", "#c3c1bb", "#ebe9e4"] },
+      "hair": { "role": "neutral", "displayName": "Hair", "canonical": "#d8d6cf", "tonalRamp": ["#282723", "#42403b", "#5f5d57", "#7f7d76", "#a19f98", "#c2c0b9", "#d8d6cf", "#efeee9"] },
+      "placeholder": { "role": "neutral", "displayName": "Placeholder", "canonical": "#e6e4dd", "tonalRamp": ["#292824", "#44423d", "#615f59", "#817f78", "#a3a19a", "#c5c3bc", "#e6e4dd", "#f5f4f0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The cover statement only; second clause in italic Mute." },
+      "headline": { "displayName": "Headline", "purpose": "Project names, page titles and the footer invitation." },
+      "lead": { "displayName": "Lead", "purpose": "Running prose on the about page." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "Lowercase two-line name with the sky-dotted ı." },
+      "nav": { "displayName": "Nav", "purpose": "Header links." },
+      "body": { "displayName": "Body", "purpose": "Credit values and footer details." },
+      "label": { "displayName": "Label", "purpose": "Mono uppercase credit labels and section labels." },
+      "caption": { "displayName": "Caption", "purpose": "Cover caption: architects / project / location." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "zoom-ease", "value": "cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Photograph growing from its place to full screen and back." },
+      { "name": "zoom-duration", "value": "0.45s", "purpose": "Duration of the photo zoom move." },
+      { "name": "backdrop-fade", "value": "0.35s", "purpose": "Paper backdrop fade behind a zoomed photo." },
+      { "name": "press-drift", "value": "40s linear infinite", "purpose": "Slow drift of the press names; paused on hover, off with reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "800px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Wordmark",
+      "kind": "custom",
+      "refersTo": "wordmark",
+      "description": "Lowercase two-line name; the dotless ı carries the single Lisbon Sky dot.",
+      "html": "<a class=\"ds-logo\" href=\"#\"><span>gu<span class=\"ds-dot-i\">ı</span>lherme</span><span>rebelo</span></a>",
+      "css": ".ds-logo { display: inline-flex; flex-direction: column; font: 400 22px/1.05 \"Hanken Grotesk\", Helvetica, Arial, sans-serif; letter-spacing: -0.01em; color: var(--ink, #161615); text-decoration: none; } .ds-logo > span:first-child { font-weight: 500; } .ds-logo > span + span { color: var(--mute, #77756f); } .ds-dot-i { position: relative; } .ds-dot-i::after { content: \"\"; position: absolute; left: 50%; top: 0.1em; width: 4px; height: 4px; border-radius: 50%; background: var(--sky, #8fbfe3); transform: translateX(-50%); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header links in Mute that turn Ink on hover; no active pill or underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Projetos</a><a href=\"#\">Sobre</a><a href=\"#\">Contacto</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 28px; align-items: center; } .ds-nav a { font: 400 18px \"Hanken Grotesk\", Helvetica, Arial, sans-serif; color: var(--mute, #77756f); text-decoration: none; transition: color 0.2s; } .ds-nav a:hover, .ds-nav a:focus-visible { color: var(--ink, #161615); outline: none; } .ds-nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }"
+    },
+    {
+      "name": "Project Title Block",
+      "kind": "custom",
+      "refersTo": "project-label",
+      "description": "Serif project name over mono-labelled credits for architects and location.",
+      "html": "<div class=\"ds-title\"><h2>Haus Lademann</h2><dl><div><dt>Arquitetos</dt><dd>Christmann Berlin</dd></div><div><dt>Local</dt><dd>Berlim</dd></div></dl></div>",
+      "css": ".ds-title { border-top: 1px solid var(--hair, #d8d6cf); padding: 48px 0 24px; color: var(--ink, #161615); } .ds-title h2 { margin: 0; font: 300 clamp(28px, 2.9vw, 42px)/1.1 \"Newsreader\", Georgia, serif; } .ds-title dl { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font: 400 15px/1.5 \"Hanken Grotesk\", Helvetica, Arial, sans-serif; } .ds-title dt { display: inline; margin-right: 6px; font: 400 12px \"IBM Plex Mono\", Menlo, monospace; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mute, #77756f); } .ds-title dd { display: inline; margin: 0; }"
+    },
+    {
+      "name": "Photo Row",
+      "kind": "custom",
+      "refersTo": "photo-row-image",
+      "description": "Whole photographs at one shared height in a sideways-scrolling, snapping strip.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-ph\" style=\"aspect-ratio:3/2\"></div><div class=\"ds-ph\" style=\"aspect-ratio:2/3\"></div><div class=\"ds-ph\" style=\"aspect-ratio:3/2\"></div><div class=\"ds-ph\" style=\"aspect-ratio:1/1\"></div></div>",
+      "css": ".ds-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; } .ds-ph { height: 220px; flex-shrink: 0; scroll-snap-align: start; background: var(--placeholder, #e6e4dd); cursor: zoom-in; transition: opacity 0.2s; } .ds-ph:hover { opacity: 0.92; }"
+    },
+    {
+      "name": "Cover Caption",
+      "kind": "custom",
+      "refersTo": "caption",
+      "description": "Mono Mute credit line under the cover photograph.",
+      "html": "<p class=\"ds-caption\">rundzwei Architekten / Holzhut / Estugarda</p>",
+      "css": ".ds-caption { margin: 10px 0 0; font: 400 12.5px \"IBM Plex Mono\", Menlo, monospace; color: var(--mute, #77756f); }"
+    },
+    {
+      "name": "Footer Invitation",
+      "kind": "custom",
+      "refersTo": "footer-link",
+      "description": "Serif invitation to commission, with the email underlined in Hair.",
+      "html": "<p class=\"ds-footer-text\">Tem um projeto para fotografar? Escreva para <a href=\"#\">estudio@guilhermerebelo.com</a></p>",
+      "css": ".ds-footer-text { margin: 0; padding-top: 32px; border-top: 1px solid var(--ink, #161615); font: 300 clamp(26px, 2.6vw, 38px)/1.15 \"Newsreader\", Georgia, serif; color: var(--ink, #161615); } .ds-footer-text a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--hair, #d8d6cf); transition: border-color 0.2s; } .ds-footer-text a:hover, .ds-footer-text a:focus-visible { border-color: var(--ink, #161615); outline: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Natural Light",
+    "overview": "The site is tuned like daylight falling on paper: soft, warm and unforced. A warm off-white ground, near-black ink and one grey carry the whole interface, so the photographs are the only real colour on the page. The single exception is a small dot of Lisbon Sky over the dotless ı of the wordmark, the way a clear sky sits over a building.\n\nThe interface is flat and quiet. There are no shadows, no rounded corners, no buttons and no card containers. Structure comes from a 12-column grid, generous vertical air (measured in viewport heights) and 1px hairlines between projects. Type does the rest: a light Newsreader serif speaks (headings, statements, the about text), Hanken Grotesk handles the wordmark and navigation, and IBM Plex Mono sets the factual labels and captions, like credits on a drawing.\n\nThe rhythm is slow and deliberate. Each project is a title block followed by one horizontal row of photographs that scrolls sideways, then a long pause before the next. Motion is limited to gentle transitions that follow the eye: a photograph grows from where it sits to fill the screen, and the press names drift slowly past.",
+    "keyCharacteristics": [
+      "Warm paper ground, near-black ink, one grey, one hairline: the photographs supply the colour.",
+      "One accent, used once: the Lisbon Sky dot on the ı.",
+      "Light (300) serif for every statement; mono uppercase for labels.",
+      "Flat, square-cornered, shadowless.",
+      "Large vertical air between projects (14vh above a title, 18vh below a row).",
+      "Photographs shown whole at a shared height, never cropped into tiles."
+    ],
+    "rules": [
+      { "name": "The One Dot Rule", "body": "Lisbon Sky appears once per page, on the dot of the ı. If it shows up anywhere else, it is a mistake.", "section": "colors" },
+      { "name": "The Photographs Are the Colour Rule", "body": "The interface stays within paper, ink, mute and hair. No tinted sections, no coloured buttons, no gradients.", "section": "colors" },
+      { "name": "The Light Voice Rule", "body": "Serif text is always weight 300. Emphasis comes from italic and Mute, never from bold.", "section": "typography" },
+      { "name": "The Lowercase Wordmark Rule", "body": "The name is set lowercase, in two lines, with a dotless ı carrying the sky dot. No logo graphic.", "section": "typography" },
+      { "name": "The Breathing Room Rule", "body": "Vertical space is measured in viewport heights and is generous on purpose. Don't tighten it to fit more on screen.", "section": "layout" },
+      { "name": "The Flat Paper Rule", "body": "No box-shadows, no blur, no dark scrims. If something must sit above the page, it sits on Paper.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the interface to Paper (#f4f3ef), Ink (#161615), Mute (#77756f) and Hair (#d8d6cf), and let the photographs bring the colour.",
+      "Do use Lisbon Sky (#8fbfe3) only on the dot of the ı.",
+      "Do set every serif in Newsreader weight 300, with italic and Mute for emphasis.",
+      "Do credit every project with mono uppercase labels for architects and location.",
+      "Do show photographs whole, at a shared row height, with 12px gaps.",
+      "Do separate sections with 1px rules and large vertical air in vh.",
+      "Do honour prefers-reduced-motion by stopping smooth scrolling and the press ticker."
+    ],
+    "donts": [
+      "Don't use a dark or black background; this is not a dark gallery site.",
+      "Don't arrange photographs in busy masonry grids or tiled thumbnail walls.",
+      "Don't add agency or startup polish: gradients, rounded cards, shadows or big CTA buttons.",
+      "Don't use bold serif type or a second accent colour.",
+      "Don't reintroduce a logo graphic beside the wordmark."
+    ]
+  }
+}
