@@ -75,11 +75,6 @@
 			</nav>
 		</header>
 
-		<section class="cover">
-			<h1>Fotografia de arquitetura, <em>feita com luz natural.</em></h1>
-			<figure class="cover-image" id="cover-image"></figure>
-		</section>
-
 		<main id="projetos">
 		<!--
 		<section class="project" id="cam">
@@ -382,78 +377,6 @@
 			</div>
 		</footer>
 
-		<script>
-			// 1. Capa: escolhe um projeto ao acaso e mostra a sua primeira imagem
-			// (o primeiro projeto fica de fora: já aparece logo por baixo da capa)
-			const projects = Array.from(document.querySelectorAll(".project")).slice(1);
-			const chosen = projects[Math.floor(Math.random() * projects.length)];
-			const link = document.createElement("a");
-			link.href = "#" + chosen.id;
-			const image = chosen.querySelector(".row img").cloneNode();
-			image.loading = "eager";
-			// legenda "arquitetos / projeto / local", feita a partir do título do projeto
-			const info = chosen.querySelectorAll("dd");
-			const caption = document.createElement("p");
-			caption.className = "caption";
-			caption.textContent = info[0].textContent + " / " + chosen.querySelector("h2").textContent + " / " + info[1].textContent;
-			link.append(image, caption);
-			document.getElementById("cover-image").append(link);
-
-			//2. Fotografias: clicar abre a fotografia em grande
-			let current = null;
-			function place(element, top, left, width, height) {
-				element.style.top = top + "px";
-				element.style.left = left + "px";
-				element.style.width = width + "px";
-				element.style.height = height + "px";
-			}
-
-			function zoomIn(img) {
-				const start = img.getBoundingClientRect();
-
-				const bg = document.createElement("div");
-				bg.className = "zoom-bg";
-
-				const big = img.cloneNode();
-				big.className = "zoom-img";
-				big.loading = "eager";
-
-				place(big, start.top, start.left, start.width, start.height);
-				document.body.append(bg, big);
-				big.getBoundingClientRect();
-
-				const margin = window.innerWidth < 800 ? 12 : 40;
-				const scale = Math.min(
-					(window.innerWidth - 2 * margin) / img.naturalWidth,
-					(window.innerHeight - 2 * margin) / img.naturalHeight
-				);
-				const width = img.naturalWidth * scale;
-				const height = img.naturalHeight * scale;
-				place(big, (window.innerHeight - height) / 2, (window.innerWidth - width) / 2, width, height);
-				bg.classList.add("open");
-
-				current = { img, bg, big };
-				bg.onclick = zoomOut;
-				big.onclick = zoomOut;
-			}
-
-			function zoomOut () {
-				if (!current) return;
-				const { img, bg, big } = current;
-				current = null;
-				const end = img.getBoundingClientRect();
-				place(big, end.top, end.left, end.width, end.height);
-				bg.classList.remove("open");
-				setTimeout(() => { bg.remove(); big.remove(); }, 450);
-			}
-
-			document.querySelectorAll(".row img").forEach(img => {
-				img.addEventListener("click", () => zoomIn(img));
-			});
-			document.addEventListener("keydown", event => {
-				if (event.key === "Escape") zoomOut();
-			});
-			window.addEventListener("scroll", zoomOut, { passive:true});
 		</script>
 	</body>
 </html>
