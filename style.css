@@ -9,6 +9,7 @@
 	--sans: "Hanken Grotesk", Helvetica, Arial, sans-serif;
 	--mono: "IBM Plex Mono", Menlo, monospace;
 	--side: 32px;
+	--header: 82px; /* altura do cabeçalho */
 }
 
 * {
@@ -120,70 +121,69 @@ a {
 }
 
 /* ===== Projetos ===== */
-.project {
-	padding: 0 var(--side);
-	scroll-margin-top: 70px;
+/* a caixa alta: dá a altura que deixa a página descer */
+.stage-wrap {
+	position: relative;
 }
 
-.title {
+/* o palco fica parado por baixo do cabeçalho enquanto a página desce */
+.stage {
+	position: sticky;
+	top: var(--header);
+	height: calc(100vh - var(--header));
+	overflow: hidden;
+}
+
+/* cada projeto ocupa o palco inteiro; só o ativo se vê */
+.slide {
+	position: absolute;
+	inset: 0;
 	display: grid;
-	grid-template-columns: repeat(12, 1fr);
-	gap: 0 20px;
-	padding: 14vh 0 5vh;
-	border-top: 1px solid var(--hair);
+	grid-template-columns: minmax(260px, 30%) 1fr;
+	gap: 0 40px;
+	padding: 28px var(--side) 70px;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.6s ease, visibility 0.6s;
 }
 
-.title h2 {
-	grid-column: 1 / 9;
-	margin: 0;
-	font: 300 clamp(28px, 2.9vw, 42px)/1.1 var(--serif);
+.slide.active {
+	opacity: 1;
+	visibility: visible;
 }
 
-.title dl {
-	grid-column: 1 / 9;
-	margin: 16px 0 0;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 28px;
+/* nome, arquitetos e cidade, em baixo à esquerda */
+.info {
+	align-self: end;
 }
 
-.title dt {
-	display: inline;
-	margin-right: 6px;
-	font: 400 12px var(--mono);
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
+.info h2 {
+	margin: 2px 0 0;
+	font: 300 22px/1.3 var(--serif);
 	color: var(--mute);
 }
 
-.title dd {
-	display: inline;
-	margin: 0;
-}
-
-/* a fila de fotografias que desliza para o lado */
+/* a fila de fotografias, uma de cada vez */
 .row {
 	display: flex;
 	gap: 12px;
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
-	scroll-padding-left: var(--side);
-	margin: 0 calc(-1 * var(--side));
-	padding: 0 var(--side) 12px;
+	scrollbar-width: none;
+	min-height: 0;
+}
+
+.row::-webkit-scrollbar {
+	display: none;
 }
 
 .row img {
-	height: 58vh;
-	width: auto;
-	max-width: none;
-	flex-shrink: 0;
+	flex: 0 0 100%;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
 	scroll-snap-align: start;
-	background: #e6e4dd;
-}
-
-/* espaço depois de cada fila, antes do projeto seguinte */
-.row {
-	margin-bottom: 18vh;
+	scroll-snap-stop: always;
 }
 
 /* ===== Publicado em ===== */
