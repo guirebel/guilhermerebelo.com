@@ -39,7 +39,8 @@ a {
 	z-index: 10;
 	display: flex;
 	justify-content: space-between;
-	align-items: center;
+	align-items: flex-end;
+	align-items: last baseline;
 	padding: 18px var(--side);
 	background: var(--paper);
 }
@@ -100,16 +101,22 @@ a {
 
 /* ícone do Instagram no menu */
 .site-header nav {
-	align-items: center;
+	align-items: baseline;
 }
 
 .nav-ig {
 	display: flex;
+	align-items: center;
 }
 
 .nav-ig svg {
-	width: 20px;
-	height: 20px;
+	width: 18px;
+	height: 18px;
+}
+
+/*botão "menu": só aparece no telemóvel (passo 8) */
+.menu-toggle {
+	display: none;
 }
 
 /* ===== Capa ===== */
