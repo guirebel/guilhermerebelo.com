@@ -9,7 +9,7 @@
 	--sans: "Hanken Grotesk", Helvetica, Arial, sans-serif;
 	--mono: "IBM Plex Mono", Menlo, monospace;
 	--side: 32px;
-	--header: 82px; /* altura do cabeçalho */
+	--header: 88px; /* altura do cabeçalho */
 }
 
 * {
@@ -44,6 +44,7 @@ a {
 	align-items: last baseline;
 	padding: 18px var(--side);
 	background: var(--paper);
+	height: var(--header);
 }
 
 .logo {
@@ -158,7 +159,7 @@ a {
 }
 
 .info h2 {
-	margin: 2px 0 0;
+	margin: 0;
 	font: 300 22px/1.3 var(--serif);
 	color: var(--ink);
 }
@@ -190,6 +191,19 @@ a {
 	object-fit: contain;
 	scroll-snap-align: start;
 	scroll-snap-stop: always;
+}
+
+/* a frase, na vertical, encostada à direita, a meio da altura */
+.tagline {
+	position: absolute;
+	right: 6px;
+	top: calc(50% - var(--header) / 2);
+	transform: translate(-50%) rotate(180deg);
+	writing-mode: vertical-rl;
+	margin: 0;
+	font: 300 italic 17px var(--serif);
+	color: var(--mute);
+	pointer-events: none;
 }
 
 /* ===== Publicado em ===== */
