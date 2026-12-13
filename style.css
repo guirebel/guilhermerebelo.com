@@ -341,28 +341,86 @@ a {
 @media (max-width: 800px) {
 	:root {
 		--side: 16px;
+		--header: 76px;
+	}
+
+	/* o botão "menu" aparece */
+	.menu-toggle {
+		display: block;
+		background: none;
+		border: 0;
+		padding: 0;
+		font: 400 16px/1 var(--sans);
+		color: var(--mute);
+	}
+
+	/* o menu passa a ser uma lista que abre por baixo do cabeçalho */
+	.site-header nav {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+		padding: 8px var(--side) 22px;
+		background: var(--paper);
+	}
+
+	.site-header nav.open {
+		display: flex;
+	}
+
+	.site-header nav a {
+		font-size: 20px;
+	}
+
+	/* cada projeto: fotografias em cima, texto por baixo */
+	.slide {
+		grid-template-columns: 1fr;
+		grid-template-rows: 58vh auto;
+		gap: 22px;
+		padding: 20px var(--side) 70px;
+		align-content: start;
+	}
+
+	.row {
+		grid-row: 1;
+		margin: 0 calc(-1 * var(--side));
+		padding: 0 var(--side);
+		scroll-padding-left: var(--side);
+	}
+
+	.info {
+		grid-row: 2;
+		align-self: start;
+	}
+
+	.info h2,
+	.meta {
+		font-size: 18px;
+	}
+
+	/* no telemóvel a frase não aparece (no computador continua) */
+	.tagline {
+		display: none;
 	}
 
 	.logo-name {
 		font-size: 19px;
 	}
 
-	.site-header nav {
-		gap: 18px;
+	/* rodapé numa só coluna */
+	.site-footer {
+		grid-template-columns: 1fr;
 	}
 
-	.site-header nav a {
-		font-size: 16px;
-	}
-
-	.title,
 	.about {
 		grid-template-columns: 1fr;
 		padding-top: 10vh;
 	}
 
-	.title h2,
-	.title dl,
 	.about h1,
 	.about-photo,
 	.about-text {
@@ -384,14 +442,6 @@ a {
 
 	.about h1 {
 		margin-bottom: 32px;
-	}
-
-	.row img {
-		height: 52vh;
-	}
-
-	.row {
-		margin-bottom: 10vh;
 	}
 
 	.press li {
