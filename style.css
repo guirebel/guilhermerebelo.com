@@ -262,6 +262,115 @@ a {
 	}
 }
 
+/* ===== Publicações (página) ===== */
+.pubs {
+	padding: 40px var(--side) 120px;
+}
+
+.pubs-intro {
+	margin-bottom: 56px;
+}
+
+.pubs-intro h1 {
+	margin: 0;
+	font: 300 22px/1.3 var(--serif);
+}
+
+/* destaques: capas e páginas, lado a lado, todas à mesma altura */
+.pub-highlights {
+	margin-bottom: 72px;
+}
+
+.hl-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 40px 28px;
+	align-items: flex-end;
+}
+
+.hl {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+}
+
+.hl img {
+	height: 320px;
+	width: auto;
+	margin-bottom: 10px;
+	box-shadow: 0 1px 3px rgba(22, 22, 21, 0.12);
+	transition: transform 0.3s ease;
+}
+
+.hl:hover img {
+	transform: translateY(-4px);
+}
+
+.hl .pub-name {
+	font: 300 18px/1.3 var(--serif);
+}
+
+.pub-label {
+	margin: 0 0 20px;
+	font: 400 12px var(--mono);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--mute);
+}
+
+/* cada projeto: nome à esquerda (fica parado), lista à direita */
+.pub-project {
+	display: grid;
+	grid-template-columns: minmax(260px, 30%) 1fr;
+	gap: 0 40px;
+	padding: 28px 0 56px;
+	border-top: 1px solid var(--hair);
+}
+
+.pub-project .info {
+	align-self: start;
+	position: sticky;
+	top: calc(var(--header) + 24px);
+}
+
+.pub-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pub-list li {
+	border-bottom: 1px solid var(--hair);
+}
+
+/* publicação, título e data numa linha */
+.pub-item {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 24px;
+	align-items: baseline;
+	padding: 11px 0;
+	font: 300 18px/1.35 var(--serif);
+}
+
+.pub-name {
+	color: var(--ink);
+}
+
+.pub-title {
+	color: var(--mute);
+}
+
+.pub-date {
+	font: 400 12px var(--mono);
+	color: var(--mute);
+}
+
+.pub-item:hover .pub-title {
+	color: var(--ink);
+}
+
 /* ===== Sobre ===== */
 .about {
 	display: grid;
@@ -409,6 +518,36 @@ a {
 
 	.logo-name {
 		font-size: 19px;
+	}
+
+	/* publicações: uma só coluna, nome do projeto por cima da lista */
+	.pub-project {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.pub-project .info {
+		position: static;
+	}
+
+	.pub-item {
+		font-size: 16px;
+	}
+
+	.hl-row {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		margin: 0 calc(-1 * var(--side));
+		padding: 0 var(--side) 8px;
+		scrollbar-width: none;
+	}
+
+	.hl {
+		flex: 0 0 auto;
+	}
+
+	.hl img {
+		height: 240px;
 	}
 
 	/* rodapé numa só coluna */
