@@ -178,6 +178,7 @@ a {
 	scroll-snap-type: x mandatory;
 	scrollbar-width: none;
 	min-height: 0;
+	margin-right: 28px;
 }
 
 .row::-webkit-scrollbar {
@@ -191,6 +192,7 @@ a {
 	object-fit: contain;
 	scroll-snap-align: start;
 	scroll-snap-stop: always;
+	cursor: e-resize;
 }
 
 /* a frase, na vertical, encostada à direita, a meio da altura */
